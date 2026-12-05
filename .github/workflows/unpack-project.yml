@@ -1,9 +1,8 @@
 name: Unpack Android project
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "second_tour_android_individual-final.zip"
 permissions:
   contents: write
 jobs:
