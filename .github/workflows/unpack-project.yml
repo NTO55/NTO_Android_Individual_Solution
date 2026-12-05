@@ -1,0 +1,30 @@
+name: Unpack Android project
+on:
+  push:
+    branches: [main]
+    paths:
+      - "second_tour_android_individual-final.zip"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Unpack project into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="second_tour_android_individual-final.zip"
+          test -f "$archive"
+          unzip -q "$archive" -d .
+          rm "$archive"
+          rm -f .github/workflows/unpack-project.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Unpack Android project into repository root"
+            git push
+          fi
